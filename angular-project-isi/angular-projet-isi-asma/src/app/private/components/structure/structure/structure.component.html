@@ -1,0 +1,42 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<div class="container">
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <h2><i class="material-icons">people</i> Liste des structures</h2>
+      </div>
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="material-icons">search</i>
+          <input type="text" [(ngModel)]="searchText" (input)="search()" class="form-control" placeholder="Rechercher...">
+        </div>
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-head">
+          <tr>
+            <th>Libelle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let domaine of filteredstructureList">
+            <td><span class="role-badge">{{domaine.libelle}}</span></td>
+            <td>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="table-footer">
+      <div class="entries-count">
+        <i class="material-icons">info</i>
+        Affichage de <b>{{filteredstructureList.length}}</b> sur <b>{{structureList.length}}</b> entrées
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,95 @@
+<div class="head" [ngClass]="getHeadClass()">
+    <div class="head-content">
+        <div class="head-content-left">
+            <div class="breadcrumbs">
+                <span *ngFor="let breadcrumb of breadcrumbs; let last = last">
+                    <ng-container *ngIf="!last">
+                        <a [routerLink]="breadcrumb.url" [ngClass]="{'active': last}">{{ breadcrumb.label }}</a> /
+                    </ng-container>
+                    <ng-container *ngIf="last">
+                        <a (click)="navigateBack()" [ngClass]="{'active': last}">{{ breadcrumb.label }}</a>
+                    </ng-container>
+                </span>
+            </div>
+        </div>
+        <div class="head-content-right">
+            <div class="head-menu">
+                <!-- Nouveau bouton de recherche -->
+                <div class="head-menu-item">
+                    <button class="head-menu-item-btn ripple" (click)="toggleSearchBar()">
+                        <i class="fas fa-search menu-icon"></i>
+                    </button>
+                </div>
+                
+                <!-- Barre de recherche (masquée par défaut) -->
+                <div class="search-bar-container" *ngIf="showSearchBar">
+                    <input type="text" class="search-input" placeholder="Rechercher..." 
+                            (keyup.enter)="onSearch()">
+                    <button class="search-close-btn" (click)="toggleSearchBar()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="head-menu-item">
+                    <button class="head-menu-item-btn ripple" [cdkMenuTriggerFor]="notificationsOverlay">
+                        <i class="far fa-bell menu-icon"></i>
+                        <span *ngIf="hasNewNotification" class="notification-badge"></span>
+                    </button>
+                    <ng-template #notificationsOverlay>
+                        <div class="overlay overlay-notification overlay-fall" cdkMenu>
+                            <div class="notification-header">
+                                <span>Notifications</span>
+                                <button class="mark-read-btn" (click)="markAllAsRead()">Mark all as Read</button>
+                            </div>
+                            <ul class="notification-list">
+                                <li *ngFor="let notification of notifications" class="notification-item" cdkMenuItem>
+                                    <div class="notification-icon-container">
+                                        <i class="notification-icon"
+                                           [ngClass]="getNotificationIcon(notification.message).iconClass"
+                                           [ngStyle]="{'color': getNotificationIcon(notification.message).color}">
+                                        </i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-message">{{ notification.message }}</div>
+                                        <div class="notification-time">{{ notification.heure }} {{ notification.date_envoi }}</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+            <div class="head-user-avatar-container">
+                <div class="head-user-avatar" [cdkMenuTriggerFor]="userverlay">
+                    <i class="far fa-user-circle user-avatar"></i>
+                    <div class="circle-indicator pulse"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #userverlay>
+    <div class="overlay overlay-user overlay-fall" cdkMenu>
+        <ul>
+            <li>
+                <a class="profile-link" (click)="onUserItemClicked(userItems[0])">
+                    <i class="icon" [ngClass]="userItems[0].icon"></i>
+                    <span>{{userItems[0].label}}</span>
+                </a>
+            </li>
+            <li>
+                <a class="profile-link" (click)="onUserItemClicked(userItems[1])">
+                    <i class="icon" [ngClass]="userItems[1].icon"></i>
+                    <span>{{userItems[1].label}}</span>
+                </a>
+            </li>
+            <li>
+                <a class="profile-link" (click)="onUserItemClicked(userItems[2])">
+                    <i class="icon" [ngClass]="userItems[2].icon"></i>
+                    <span>{{userItems[2].label}}</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</ng-template>

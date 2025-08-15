@@ -1,0 +1,720 @@
+/* Styles généraux */
+:root {
+  --primary-color: #4736CC;
+  --secondary-color: #6c5ce7;
+  --success-color: #00b894;
+  --danger-color: #d63031;
+  --warning-color: #fdcb6e;
+  --light-color: #f8f9fa;
+  --dark-color: #2d3436;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Tableau */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+  background: white;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+}
+
+th, td {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+th {
+  background-color: rgb(239, 239, 239);
+  color: black;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+th:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), transparent);
+}
+
+/* Lignes alternées */
+tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+tbody tr:hover {
+  background-color: rgba(71, 54, 204, 0.05);
+  transform: translateX(2px);
+  transition: all 0.2s ease;
+}
+
+/* Cellule d'actions */
+td.actions-cell {
+  text-align: center;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: var(--box-shadow);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #3a2cb3;
+  transform: translateY(-2px);
+}
+
+.btn-add {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(71, 54, 204, 0.2);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(71, 54, 204, 0.3);
+}
+
+/* Icônes */
+.material-icons {
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+/* Badges */
+.role-badge {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Styles pour les rôles */
+.role-badge {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+/* Version avec couleurs plus vives */
+.role-badge[data-role="ADMIN"] {
+  background-color: #ffebee;
+  color: #d32f2f;
+  border: 1px solid #ef9a9a;
+}
+
+.role-badge[data-role="RESPONSABLE"] {
+  background-color: #fff3e0;
+  color: #fb8c00;
+  border: 1px solid #ffcc80;
+}
+
+.role-badge[data-role="UTILISATEUR"] {
+  background-color: #e8f5e9;
+  color: #388e3c;
+  border: 1px solid #a5d6a7;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background-color: rgba(0, 184, 148, 0.1);
+  color: var(--success-color);
+}
+
+.status-badge.inactive {
+  background-color: rgba(214, 48, 49, 0.1);
+  color: var(--danger-color);
+}
+
+/* Bouton d'action dans le tableau */
+.btn-action {
+  background: transparent;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+
+.btn-action:hover {
+  background-color: rgba(54, 77, 204, 0.1);
+  color: white;
+  transform: scale(1.1);
+}
+
+.btn-action.edit {
+  transition: all 0.3s ease;
+  color: white;
+  background-color: #5c6bc0; /* Nuance de bleu */
+  box-shadow: 0 2px 5px rgba(92, 107, 192, 0.3);
+}
+
+.btn-action.edit:hover {
+  background-color: #4e3cc1;
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 4px 8px rgba(74, 107, 255, 0.4);
+}
+
+.btn-action.edit .material-icons {
+  font-size: 1.1rem;
+}
+
+/* Correction de la barre de recherche */
+.search-container {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 30px;
+  padding: 0.6rem 1.2rem;
+  box-shadow: var(--box-shadow);
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+  width: 200px;
+  height: 50px;
+  min-width: 250px;
+  flex-grow: 1;
+}
+
+.search-container:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(71, 54, 204, 0.2);
+}
+
+.search-container i {
+  color: var(--primary-color);
+  margin-right: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.search-container input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.btn-add {
+  background-color: #2cb357;
+  color: rgb(255, 255, 255);
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(71, 54, 204, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  height: 42px;
+}
+
+.btn-add:hover {
+  background-color: #31c961;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(71, 54, 204, 0.3);
+}
+
+.btn-add i {
+  font-size: 1.1rem;
+}
+
+.table-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background-color: white;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Styles améliorés pour le footer */
+.table-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background-color: white;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+  font-size: 0.9rem;
+  color: var(--dark-color);
+  border-top: 1px solid #eee;
+  position: relative;
+}
+
+.table-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+}
+
+.entries-count {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #666;
+}
+
+.entries-count i {
+  color: var(--primary-color);
+  font-size: 1.1rem;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pagination-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  color: var(--dark-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: rgba(71, 54, 204, 0.1);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: translateY(-1px);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-btn i {
+  font-size: 1.2rem;
+}
+
+.page-info {
+  font-weight: 500;
+  color: var(--dark-color);
+  min-width: 90px;
+  text-align: center;
+}
+
+/* Effet de transition pour le changement de page */
+.table-responsive {
+  transition: opacity 0.3s ease;
+}
+
+.table-responsive.loading {
+  opacity: 0.6;
+}
+
+/* Ajoutez ces styles à votre fichier CSS */
+
+/* Colonne numérotée */
+td:first-child, th:first-child {
+  width: 50px;
+  text-align: center;
+  color: #666;
+}
+
+th:first-child {
+  background-color: rgb(239, 239, 239);
+}
+
+/* Styles pour les en-têtes triables */
+.sortable-header {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.sortable-header:hover {
+  background-color: rgba(71, 54, 204, 0.05);
+}
+
+/* Styles pour les icônes de tri */
+.sort-icon {
+  font-size: 1rem;
+  vertical-align: middle;
+  margin-left: 4px;
+  color: #f8f6f6;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.sortable-header:hover .sort-icon {
+  color: var(--primary-color);
+}
+
+.sort-icon.active {
+  color: var(--primary-color);
+}
+
+.sort-icon.asc {
+  transform: rotate(0deg);
+}
+
+.sort-icon.desc {
+  transform: rotate(180deg);
+}
+
+/* Animation lors du tri */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+tbody tr {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Styles spécifiques pour la colonne Employeur */
+td:nth-child(7) {
+  min-width: 180px;
+  position: relative;
+}
+
+/* Style pour le texte de l'employeur */
+.employeur-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Style pour le badge d'employeur */
+.employeur-badge1 {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: #edceff;
+  color: #8b19d2;
+  border: 1px solid #d289ff;
+  transition: all 0.2s ease;
+}
+
+/* Style pour le badge d'employeur */
+.employeur-badge2 {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: #fffec6;
+  color: #d1ce21;
+  border: 1px solid #fffd8b;
+  transition: all 0.2s ease;
+}
+
+/* Style pour le badge d'employeur */
+.employeur-badge3 {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: #f0f7ff;
+  color: #1976d2;
+  border: 1px solid #bbdefb;
+  transition: all 0.2s ease;
+}
+
+.employeur-badge:hover {
+  background-color: #e3f2fd;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(25, 118, 210, 0.1);
+}
+
+/* Icône à côté du nom de l'employeur */
+.employeur-icon1 {
+  color: #8b19d2;
+  font-size: 1rem;
+  margin-right: 4px;
+}
+
+/* Icône à côté du nom de l'employeur */
+.employeur-icon2 {
+  color: #d1ce21;
+  font-size: 1rem;
+  margin-right: 4px;
+}
+
+/* Icône à côté du nom de l'employeur */
+.employeur-icon3 {
+  color: #5c6bc0;
+  font-size: 1rem;
+  margin-right: 4px;
+}
+
+/* Style pour le cas où l'employeur n'est pas défini */
+.employeur-null {
+  font-style: italic;
+  color: #9e9e9e;
+}
+
+/* Animation au survol de la cellule */
+td:nth-child(7):hover .employeur-badge {
+  background-color: #e3f2fd;
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 768px) {
+  td:nth-child(7) {
+    min-width: 140px;
+  }
+  
+  .employeur-badge {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Boutons d'action */
+.actions-cell {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.action-btn:hover::before {
+  opacity: 1;
+}
+
+.action-btn .material-icons {
+  position: relative;
+  z-index: 1;
+  font-size: 18px;
+}
+
+/* Bouton Édition */
+.edit-btn {
+  background-color: #4285F4;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #3367D6;
+  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Bouton Suppression */
+.delete-btn {
+  background-color: #EA4335;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #D33426;
+  box-shadow: 0 2px 6px rgba(234, 67, 53, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Effet ripple */
+.action-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+.action-btn:focus:not(:active)::after {
+  animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+/* Conteneur principal des filtres */
+.filter-container {
+  display: flex;
+  gap: 12px;
+  margin-left: 15px;
+}
+
+/* Style de base des selects */
+.filter-select {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: white;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+  height: 40px;
+}
+
+/* Effet au survol */
+.filter-select:hover {
+  border-color: #aaa;
+}
+
+/* Effet quand le select est focus */
+.filter-select:focus {
+  outline: none;
+  border-color: #4736CC;
+  box-shadow: 0 0 0 2px rgba(71, 54, 204, 0.1);
+}
+
+/* Style des options */
+.filter-select option {
+  padding: 8px;
+}
+
+/* Première option (texte par défaut) */
+.filter-select option:first-child {
+  color: #777;
+}
+
+/* Icône flèche personnalisée */
+.filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234736CC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  padding-right: 32px; /* Espace pour la flèche */
+}
+
+/* Version responsive */
+@media (max-width: 768px) {
+  .filter-container {
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .filter-select {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+  }
+  
+  .search-container {
+    margin-bottom: 10px;
+  }
+}

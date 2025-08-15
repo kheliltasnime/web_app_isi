@@ -1,0 +1,30 @@
+<div class="modal-dialog compact-modal">
+    <div class="modal-content">
+      <form #profileForm="ngForm" class="form-container">
+        <div class="modal-header">
+          <h4 class="modal-title">{{profile.id ? "Modifier" : "Ajouter"}} Profile</h4>
+          <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+            &times;
+          </button>
+        </div>     
+        <div class="modal-body compact-body">
+          <!-- Section Informations de base -->
+          <div class="form-section" *ngIf="!profile.id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">Libelle</label>
+                <input type="text" [(ngModel)]="profile.libelle" name="libelle" class="form-control" required />
+                <div *ngIf="profileForm.controls['libelle']?.invalid && profileForm.controls['libelle']?.touched" class="error-message">
+                  Champ requis
+                </div>
+              </div>
+            </div></div></div>
+        <div class="modal-footer compact-footer">
+          <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+          <button type="button" class="btn btn-save" (click)="saveprofile()" [disabled]="profileForm.invalid">
+            {{profile.id ? "Modifier" : "Enregistrer"}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

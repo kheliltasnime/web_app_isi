@@ -1,0 +1,55 @@
+<div class="sidenav" [ngClass]="collapsed ? 'sidenav-collapsed':'' ">
+    <div class="logo-container">
+        <button class="logo" (click)="toggleCollapse()">
+            <img src="assets/images/2.png" alt="Logo">
+        </button>
+        <div class="logo-text" @fadeInOut *ngIf="collapsed">Green Building</div>
+        <button class="btn-close" @rotate *ngIf="collapsed" (click)="closeSidenav()">
+           <i class="fal fa-times close-icon"></i>
+        </button>
+    </div>
+    <ul class="sidenav-nav">
+        <ng-container *ngFor="let item of navData">
+            <!-- Items sans sous-menu -->
+            <ng-container *ngIf="shouldDisplayItem(item) && !item.items">
+                <li class="sidenav-nav-item">
+                    <a class="sidenav-nav-link" 
+                       [routerLink]="[item.path]"
+                       routerLinkActive="active"
+                       [routerLinkActiveOptions]="{exact: true}">
+                        <i class="sidenav-link-icon" [class]="item.icon"></i>
+                        <span class="sidenav-link-text" @fadeInOut *ngIf="collapsed">{{item.title}}</span>
+                    </a>
+                </li>
+            </ng-container>
+            
+            <!-- Items avec sous-menu -->
+            <ng-container *ngIf="shouldDisplayItem(item) && item.items">
+                <li class="sidenav-nav-item">
+                    <a class="sidenav-nav-link" 
+                       (click)="toggleItem(item)"
+                       [class.active]="isAnyChildActive(item)">
+                        <i class="sidenav-link-icon" [class]="item.icon"></i>
+                        <span class="sidenav-link-text" @fadeInOut *ngIf="collapsed">{{item.title}}</span>
+                        <i *ngIf="collapsed" class="fal fa-angle-down dropdown-icon" 
+                           [class.rotated]="item.expanded"></i>
+                    </a>
+                    
+                    <!-- Sous-menu -->
+                    <ul *ngIf="item.expanded && collapsed" class="submenu" @fadeInOut>
+                        <ng-container *ngFor="let subItem of item.items">
+                            <li *ngIf="shouldDisplayItem(subItem)" class="sidenav-nav-item">
+                                <a class="sidenav-nav-link" 
+                                   [routerLink]="[subItem.path]"
+                                   routerLinkActive="active">
+                                    <i class="sidenav-link-icon" [class]="subItem.icon"></i>
+                                    <span class="sidenav-link-text">{{subItem.title}}</span>
+                                </a>
+                            </li>
+                        </ng-container>
+                    </ul>
+                </li>
+            </ng-container>
+        </ng-container>
+    </ul>
+</div>

@@ -1,0 +1,81 @@
+<div class="modal-dialog formateur-modal">
+  <div class="modal-content">
+    <form #formateurForm="ngForm" class="form-container">
+      <div class="modal-header">
+        <h4 class="modal-title">Modifier Formateur</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Section Informations de contact -->
+        <div class="form-section">
+          <h5 class="section-title">Informations de contact</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Email</label>
+              <input type="email" [(ngModel)]="formateur.email" name="email" class="form-control" required
+                     placeholder="exemple@domaine.com">
+              <div *ngIf="formateurForm.controls['email']?.invalid && formateurForm.controls['email']?.touched" 
+                   class="error-message">
+                Veuillez entrer un email valide
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Téléphone</label>
+              <div class="phone-input">
+                <span class="prefix">+216</span>
+                <input type="tel" [(ngModel)]="formateur.telephone" name="telephone" class="form-control" required
+                       pattern="[0-9]{8}" placeholder="12345678">
+              </div>
+              <div *ngIf="formateurForm.controls['telephone']?.errors && formateurForm.controls['telephone']?.touched"
+                   class="error-message">
+                8 chiffres requis
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Paramètres -->
+        <div class="form-section">
+          <h5 class="section-title">Paramètres</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Type</label>
+              <select [(ngModel)]="formateur.type" name="type" class="form-control" required>
+                <option value="" disabled selected>Sélectionnez un type</option>
+                <option *ngFor="let type of types" [value]="type">{{type}}</option>
+              </select>
+              <div *ngIf="formateurForm.controls['type']?.invalid && formateurForm.controls['type']?.touched"
+                   class="error-message">
+                Sélection requise
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Employeurs</label>
+              <select [(ngModel)]="formateur.employeur" name="employeur" class="form-control" required
+                      [compareWith]="compareemployeurs">
+                <option [ngValue]="null" disabled>Sélectionnez un employeur</option>
+                <option *ngFor="let employeur of employeurs" [ngValue]="employeur">
+                  {{ employeur.nomEmployeur }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+        <button type="button" class="btn btn-save" (click)="saveformateur()" [disabled]="formateurForm.invalid">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,168 @@
+<section class="vh-100" style="background-color: #ffffff;">
+  <div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col col-xl-10">
+        <!-- Carte principale avec ombre -->
+        <div class="card" style="
+          border-radius: 1rem; 
+          background-color: #ecebeb; 
+          border: 4px solid #4736cc;
+          box-shadow: 0 10px 20px #4736cc;
+        ">
+          <div class="row g-0">
+            <!-- Colonne de gauche - GIF via URL -->
+            <div class="col-md-6 col-lg-6 d-none d-md-block position-relative">
+              <img 
+                src="https://i.pinimg.com/originals/7c/e9/e3/7ce9e34927261d3b035090cac779fec5.gif" 
+                alt="Login Animation"
+                class="img-fluid h-100 w-100"
+                style="
+                  object-fit: cover;
+                  border-top-left-radius: 1rem;
+                  border-bottom-left-radius: 1rem;
+                "
+              >
+            </div>
+
+            <!-- Colonne de droite - Formulaire avec style uni -->
+            <div class="col-md-6 col-lg-6 d-flex align-items-center">
+              <div class="card-body p-4 p-lg-5 text-black" style="
+                background-color: #ffffff;
+                border-top-right-radius: 1rem;
+                border-bottom-right-radius: 1rem;
+              ">
+                <form>
+                  <div class="d-flex align-items-center mb-3 pb-1 justify-content-center">
+                    <img src="assets/images/logo.jpg" id="icon" alt="User Icon" style="height: 50px;" />
+                    <span class="h1 fw-bold mb-0 ms-3">LOGIN</span>
+                  </div>
+
+                  <h5 class="fw-normal mb-3 pb-3 text-center" style="letter-spacing: 1px;">Sign into your account</h5>
+
+                  <!-- Message d'erreur général -->
+                  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert" 
+                       style="
+                         border-left: 5px solid #dc3545;
+                         animation: shake 0.5s;
+                         display: flex;
+                         align-items: center;
+                       ">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    {{ errorMessage }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" 
+                            (click)="errorMessage = ''"></button>
+                  </div>
+
+                  <div data-mdb-input-init class="form-outline mb-4">
+                    <input 
+                      type="email" 
+                      id="login" 
+                      class="form-control form-control-lg fadeIn second" 
+                      [(ngModel)]="email"
+                      [ngModelOptions]="{standalone: true}" 
+                      name="email" 
+                      placeholder="Email"
+                      required
+                      [ngClass]="{'is-invalid': emailError}"
+                      style="
+                        border: 1.5px solid #4736cc; 
+                        border-radius: 8px;
+                        box-shadow: 0 2px 4px rgba(0, 71, 171, 0.1);
+                      " />
+                    <label class="form-label" for="login">Email address</label>
+                    <!-- Message d'erreur spécifique pour l'email -->
+                    <div *ngIf="emailError" class="invalid-feedback d-flex align-items-center" style="color: #dc3545;">
+                      <i class="fas fa-exclamation-triangle me-2"></i>
+                      {{ emailError }}
+                    </div>
+                  </div>
+
+                  <div data-mdb-input-init class="form-outline mb-4">
+                    <input 
+                      type="password" 
+                      id="password" 
+                      class="form-control form-control-lg fadeIn third" 
+                      [(ngModel)]="password" 
+                      [ngModelOptions]="{standalone: true}" 
+                      name="password" 
+                      placeholder="Password"
+                      required
+                      [ngClass]="{'is-invalid': passwordError}"
+                      style="
+                        border: 1.5px solid #4736cc;
+                        border-radius: 8px;
+                        box-shadow: 0 2px 4px rgba(0, 71, 171, 0.1);
+                      " />
+                    <label class="form-label" for="password">Password</label>
+                    <!-- Message d'erreur spécifique pour le mot de passe -->
+                    <div *ngIf="passwordError" class="invalid-feedback d-flex align-items-center" style="color: #dc3545;">
+                      <i class="fas fa-exclamation-triangle me-2"></i>
+                      {{ passwordError }}
+                    </div>
+                  </div>
+
+                  <div class="pt-1 mb-4">
+                    <button 
+                      class="btn btn-dark btn-lg btn-block fadeIn fourth" 
+                      type="button" 
+                      (click)="login()"
+                      style="
+                        background-color: #4736cc; 
+                        border: 2px solid #4736cc;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 8px rgba(0, 51, 102, 0.2);
+                        transition: all 0.3s;
+                        width: 100%;
+                      "
+                      onmouseover="this.style.transform='scale(1.02)'; this.style.boxShadow='0 6px 12px rgba(0, 51, 102, 0.3)';"
+                      onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 8px rgba(0, 51, 102, 0.2)';"
+                    >
+                      Login
+                    </button>
+                  </div>
+
+                  <div class="d-flex justify-content-center">
+                    <a class="underlineHover" href="#" routerLink="../forgot-password">Forgot Password?</a>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ajoutez ce style dans votre fichier CSS global ou dans le composant -->
+<style>
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+  }
+  
+  .alert-danger {
+    background-color: rgba(220, 53, 69, 0.1);
+    border: none;
+    color: #dc3545;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .is-invalid {
+    border-color: #dc3545 !important;
+    background-image: none;
+    padding-right: calc(1.5em + 0.75rem);
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+  }
+  
+  .invalid-feedback {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85rem;
+  }
+</style>

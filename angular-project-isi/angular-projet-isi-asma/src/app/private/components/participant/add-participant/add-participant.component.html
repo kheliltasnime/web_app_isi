@@ -1,0 +1,111 @@
+  <div class="modal-dialog Participant-modal">
+    <div class="modal-content">
+      <form #ParticipantForm="ngForm" class="form-container">
+        <div class="modal-header">
+        <h4 class="modal-title">{{Participant.id ? "Modifier" : "Ajouter"}} Participant</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Section Informations personnelles -->
+        <div class="form-section">
+          <h5 class="section-title">Informations personnelles</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Nom</label>
+              <input type="text" [(ngModel)]="Participant.nom" name="nom" class="form-control" required 
+                     placeholder="Entrez le nom"/>
+              <div *ngIf="ParticipantForm.controls['nom']?.invalid && ParticipantForm.controls['nom']?.touched" class="error-message">
+                Champ requis
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Prénom</label>
+              <input type="text" [(ngModel)]="Participant.prenom" name="prenom" class="form-control" required 
+                     placeholder="Entrez le prénom"/>
+              <div *ngIf="ParticipantForm.controls['prenom']?.invalid && ParticipantForm.controls['prenom']?.touched" class="error-message">
+                Champ requis
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Email</label>
+              <input type="email" [(ngModel)]="Participant.email" name="email" class="form-control" required 
+                     placeholder="exemple@domaine.com"/>
+              <div *ngIf="ParticipantForm.controls['email']?.invalid && ParticipantForm.controls['email']?.touched" class="error-message">
+                Email invalide
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Téléphone</label>
+              <div class="phone-input">
+                <span class="prefix">+216</span>
+                <input type="tel" [(ngModel)]="Participant.telephone" name="telephone" class="form-control" required 
+                       pattern="[0-9]{8}" placeholder="12345678"/>
+              </div>
+              <div *ngIf="ParticipantForm.controls['telephone']?.errors && ParticipantForm.controls['telephone']?.touched" 
+                   class="error-message">
+                8 chiffres requis
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Professionnelle -->
+        <div class="form-section">
+          <h5 class="section-title">Informations professionnelles</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Structure Centrale</label>
+              <select [(ngModel)]="Participant.structCentrale" name="structCentrale" class="form-control" required
+                      [compareWith]="comparestructCentrale">
+                <option [ngValue]="null" disabled>Sélectionnez un structure centrale</option>
+                <option *ngFor="let structCentrale of structCentrales" [ngValue]="structCentrale">
+                  {{ structCentrale.libelle }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="required">Structure Regionale</label>
+              <select [(ngModel)]="Participant.structRegionale" name="structRegionale" class="form-control" required
+                      [compareWith]="comparestructRegionale">
+                <option [ngValue]="null" disabled>Sélectionnez un structure regionale</option>
+                <option *ngFor="let structRegionale of structRegionales" [ngValue]="structRegionale">
+                  {{ structRegionale.region }}
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="required">Profile</label>
+              <select [(ngModel)]="Participant.profil" name="profile" class="form-control" required
+                      [compareWith]="compareprofile">
+                <option [ngValue]="null" disabled>Sélectionnez un profile</option>
+                <option *ngFor="let profile of profiles" [ngValue]="profile">
+                  {{ profile.libelle }}
+                </option>
+              </select>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+  
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+        <button type="button" class="btn btn-save" (click)="saveParticipant()" [disabled]="ParticipantForm.invalid">
+          {{Participant.id ? "Modifier" : "Enregistrer"}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

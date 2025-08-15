@@ -1,0 +1,72 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<div class="container">
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <h2><i class="material-icons">school</i> Liste des Inscriptions</h2>
+      </div>
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="material-icons">search</i>
+          <input #searchInput type="text" [(ngModel)]="searchText" (input)="search()" class="form-control" placeholder="Rechercher...">
+        </div>
+        <button (click)="openAddInscriptionModal()" class="btn btn-primary btn-add">
+          <i class="material-icons">add</i> Ajouter Inscription
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-head">
+          <tr>
+            <th>#</th>
+            <th (click)="sortTable(1)" class="sortable-header">
+              Participant <i class="material-icons sort-icon" [class.active]="sortDirection[1]" [class.asc]="sortDirection[1] === 'asc'" [class.desc]="sortDirection[1] === 'desc'">{{getSortIcon(1)}}</i>
+            </th>
+            <th (click)="sortTable(2)" class="sortable-header">
+              Formation <i class="material-icons sort-icon" [class.active]="sortDirection[2]" [class.asc]="sortDirection[2] === 'asc'" [class.desc]="sortDirection[2] === 'desc'">{{getSortIcon(2)}}</i>
+            </th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let Inscription of paginatedItems; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{Inscription.participant?.prenom || '-'}}</td>
+            <td>{{Inscription.formation?.titre || '-'}}</td>
+            <td class="actions-cell">
+                <button (click)="selectInscription(Inscription); deleteInscription()" class="btn btn-danger btn-sm">
+                  <i class="material-icons">delete</i>
+                </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredInscriptionList.length === 0">
+            <td colspan="7" class="no-results">
+              <i class="material-icons">info</i>
+              Aucune Inscription trouvée
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="table-footer">
+      <div class="entries-count">
+        <i class="material-icons">info</i>
+        Affichage de <b>{{filteredInscriptionList.length}}</b> sur <b>{{InscriptionList.length}}</b> entrées
+      </div>
+      <div class="pagination-controls">
+        <button (click)="previousPage()" [disabled]="currentPage === 1" class="pagination-btn">
+          <i class="material-icons">chevron_left</i>
+        </button>
+        <span class="page-info">Page {{currentPage}} sur {{totalPages}}</span>
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="pagination-btn">
+          <i class="material-icons">chevron_right</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

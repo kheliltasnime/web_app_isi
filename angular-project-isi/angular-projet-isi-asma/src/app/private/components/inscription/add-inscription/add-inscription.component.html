@@ -1,0 +1,54 @@
+<div class="modal-dialog compact-modal">
+  <div class="modal-content">
+    <form #inscriptionForm="ngForm" class="form-container">
+      <div class="modal-header">
+        <h4 class="modal-title">{{inscription.id ? "Edit" : "Add"}} Inscription</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          &times;
+        </button>
+      </div>     
+      <div class="modal-body compact-body">
+        <div class="form-section">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Participant</label>
+              <input type="text" 
+                     [(ngModel)]="inscription.participant" 
+                     name="participant" 
+                     class="form-control" 
+                     required
+                     [matAutocomplete]="autoParticipant">
+              <mat-autocomplete #autoParticipant="matAutocomplete" [displayWith]="displayParticipantFn">
+                <mat-option *ngFor="let participant of filteredParticipants | async" [value]="participant">
+                  {{displayParticipantFn(participant)}}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Formation</label>
+              <input type="text" 
+                     [(ngModel)]="inscription.formation" 
+                     name="formation" 
+                     class="form-control" 
+                     required
+                     [matAutocomplete]="autoFormation">
+              <mat-autocomplete #autoFormation="matAutocomplete" [displayWith]="displayFormationFn">
+                <mat-option *ngFor="let formation of filteredFormations | async" [value]="formation">
+                  {{displayFormationFn(formation)}}
+                </mat-option>
+              </mat-autocomplete>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+      <div class="modal-footer compact-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Cancel</button>
+        <button type="button" class="btn btn-save" (click)="saveInscription()" [disabled]="inscriptionForm.invalid">
+          {{inscription.id ? "Update" : "Save"}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

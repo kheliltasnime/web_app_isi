@@ -1,0 +1,16 @@
+package com.example.pfe.Repository;
+
+import com.example.pfe.Entities.Utilisateur;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@EnableJpaRepositories
+@Repository
+public interface UtilisateurRepository  extends JpaRepository<Utilisateur,Long> {
+    Utilisateur findByEmail(String email);
+    Optional<Utilisateur> getByEmail(String email);
+    Optional<Utilisateur> findOneByEmailAndPassword(String email, String storedPassword);
+}

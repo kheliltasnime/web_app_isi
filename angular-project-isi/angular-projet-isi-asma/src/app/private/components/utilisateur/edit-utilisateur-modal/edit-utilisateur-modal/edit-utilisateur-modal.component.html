@@ -1,0 +1,63 @@
+<div class="modal-dialog user-modal">
+  <div class="modal-content">
+    <form #utilisateurForm="ngForm" class="form-container">
+      <div class="modal-header">
+        <h4 class="modal-title">Modifier Utilisateur</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Section Informations de connexion -->
+        <div class="form-section">
+          <h5 class="section-title">Informations de connexion</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Login</label>
+              <input type="text" [(ngModel)]="utilisateur.login" name="login" class="form-control" required 
+                     placeholder="Nom d'utilisateur" [disabled]="true"/>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Paramètres -->
+        <div class="form-section">
+          <h5 class="section-title">Paramètres</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Rôle</label>
+              <select [(ngModel)]="utilisateur.role" name="role" class="form-control" required>
+                <option [value]="null" disabled selected>Sélectionnez un rôle</option>
+                <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+              </select>
+              <div *ngIf="utilisateurForm.controls['role']?.invalid && utilisateurForm.controls['role']?.touched" class="error-message">
+                Veuillez sélectionner un rôle
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Statut</label>
+              <select [(ngModel)]="utilisateur.statut" name="statut" class="form-control" required>
+                <option [value]="null" disabled selected>Sélectionnez un statut</option>
+                <option *ngFor="let statut of states" [value]="statut">{{ statut }}</option>
+              </select>
+              <div *ngIf="utilisateurForm.controls['statut']?.invalid && utilisateurForm.controls['statut']?.touched" class="error-message">
+                Veuillez sélectionner un statut
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+        <button type="button" class="btn btn-save" (click)="saveutilisateur()" [disabled]="utilisateurForm.invalid">
+          Enregistrer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

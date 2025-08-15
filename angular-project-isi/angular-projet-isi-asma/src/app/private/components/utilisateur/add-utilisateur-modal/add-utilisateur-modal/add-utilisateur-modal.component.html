@@ -1,0 +1,139 @@
+<div class="modal-dialog user-modal">
+  <div class="modal-content">
+    <form #utilisateurForm="ngForm" class="form-container">
+      <div class="modal-header">
+        <h4 class="modal-title">{{utilisateur.id ? "Modifier" : "Ajouter"}} Utilisateur</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Section Informations de base -->
+        <div class="form-section" *ngIf="!utilisateur.id">
+          <h5 class="section-title">Informations de connexion</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Login</label>
+              <input type="text" [(ngModel)]="utilisateur.login" name="login" class="form-control" required 
+                     placeholder="Entrez le nom d'utilisateur"/>
+              <div *ngIf="utilisateurForm.controls['login']?.invalid && utilisateurForm.controls['login']?.touched" class="error-message">
+                Champ requis
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Mot de passe</label>
+              <div class="password-container">
+                <input type="password" [(ngModel)]="utilisateur.password" name="password" class="form-control" 
+                       required minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                       placeholder="••••••••" #passwordInput="ngModel"/>
+                <button type="button" class="toggle-password" (click)="togglePasswordVisibility(passwordInput)">
+                  <span class="eye-icon"></span>
+                </button>
+              </div>
+              <div *ngIf="passwordInput.invalid && passwordInput.touched" class="error-message">
+                <div *ngIf="passwordInput.errors?.['required']">Champ requis</div>
+                <div *ngIf="passwordInput.errors?.['minlength']">Minimum 8 caractères</div>
+                <div *ngIf="passwordInput.errors?.['pattern']" class="password-requirements">
+                  Le mot de passe doit contenir :
+                  <ul>
+                    <li [class.valid]="hasUpperCase(utilisateur.password ?? '')">1 majuscule (A-Z)</li>
+                    <li [class.valid]="hasLowerCase(utilisateur.password ?? '')">1 minuscule (a-z)</li>
+                    <li [class.valid]="hasNumber(utilisateur.password ?? '')">1 chiffre (0-9)</li>
+                    <li [class.valid]="hasSpecialChar(utilisateur.password ?? '')">1 caractère spécial ($!%*?&)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Informations personnelles -->
+        <div class="form-section">
+          <h5 class="section-title">Informations personnelles</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Prénom</label>
+              <input type="text" [(ngModel)]="utilisateur.nom" name="firstName" class="form-control" required 
+                     placeholder="Entrez le prénom"/>
+              <div *ngIf="utilisateurForm.controls['firstName']?.invalid && utilisateurForm.controls['firstName']?.touched" class="error-message">
+                Champ requis
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Nom</label>
+              <input type="text" [(ngModel)]="utilisateur.prenom" name="lastName" class="form-control" required 
+                     placeholder="Entrez le nom"/>
+              <div *ngIf="utilisateurForm.controls['lastName']?.invalid && utilisateurForm.controls['lastName']?.touched" class="error-message">
+                Champ requis
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Email</label>
+              <input type="email" [(ngModel)]="utilisateur.email" name="email" class="form-control" required email 
+                     placeholder="exemple@domaine.com"/>
+              <div *ngIf="utilisateurForm.controls['email']?.invalid && utilisateurForm.controls['email']?.touched" class="error-message">
+                Veuillez entrer une adresse email valide
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Téléphone</label>
+              <div class="phone-input">
+                <span class="prefix">+216</span>
+                <input type="tel" [(ngModel)]="utilisateur.telephone" name="phoneNumber" class="form-control" required 
+                       pattern="[0-9]{8}" title="8 chiffres requis" placeholder="12345678" #phoneInput="ngModel"/>
+              </div>
+              <div *ngIf="phoneInput.invalid && phoneInput.touched" class="error-message">
+                <div *ngIf="phoneInput.errors?.['required']">Champ requis</div>
+                <div *ngIf="phoneInput.errors?.['pattern']">Le numéro doit contenir exactement 8 chiffres</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Paramètres -->
+        <div class="form-section">
+          <h5 class="section-title">Paramètres</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Rôle</label>
+              <select [(ngModel)]="utilisateur.role" name="role" class="form-control" required>
+                <option [value]="null" disabled selected>Sélectionnez un rôle</option>
+                <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+              </select>
+              <div *ngIf="utilisateurForm.controls['role']?.invalid && utilisateurForm.controls['role']?.touched" class="error-message">
+                Veuillez sélectionner un rôle
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Statut</label>
+              <select [(ngModel)]="utilisateur.statut" name="statut" class="form-control" required>
+                <option [value]="null" disabled selected>Sélectionnez un statut</option>
+                <option *ngFor="let statut of states" [value]="statut">{{ statut }}</option>
+              </select>
+              <div *ngIf="utilisateurForm.controls['statut']?.invalid && utilisateurForm.controls['statut']?.touched" class="error-message">
+                Veuillez sélectionner un statut
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+        <button type="button" class="btn btn-save" (click)="saveutilisateur()" [disabled]="utilisateurForm.invalid">
+          {{utilisateur.id ? "Modifier" : "Enregistrer"}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

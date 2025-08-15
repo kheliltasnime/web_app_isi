@@ -1,0 +1,99 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<div class="container">
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <h2><i class="material-icons">people</i> Liste des Formateurs</h2>
+      </div>
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="material-icons">search</i>
+          <input #searchInput type="text" [(ngModel)]="searchText" (input)="search()" class="form-control" placeholder="Rechercher...">
+        </div>
+        <button (click)="openAddformateurModal()" class="btn btn-primary btn-add">
+          <i class="material-icons">person_add</i> Ajouter Formateur
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover" id="formateurTable">
+        <thead class="table-head">
+          <tr>
+            <th>#</th>
+            <th (click)="sortTable(1)" class="sortable-header">
+              Nom <i class="material-icons sort-icon" [class.active]="sortDirection[1]" [class.asc]="sortDirection[1] === 'asc'" [class.desc]="sortDirection[1] === 'desc'">{{getSortIcon(1)}}</i>
+            </th>
+            <th (click)="sortTable(2)" class="sortable-header">
+              Prénom <i class="material-icons sort-icon" [class.active]="sortDirection[2]" [class.asc]="sortDirection[2] === 'asc'" [class.desc]="sortDirection[2] === 'desc'">{{getSortIcon(2)}}</i>
+            </th>
+            <th (click)="sortTable(3)" class="sortable-header">
+              Email <i class="material-icons sort-icon" [class.active]="sortDirection[3]" [class.asc]="sortDirection[3] === 'asc'" [class.desc]="sortDirection[3] === 'desc'">{{getSortIcon(3)}}</i>
+            </th>
+            <th>Téléphone</th>
+            <th>Type</th>
+            <th>Employeur</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let formateur of paginatedItems; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{formateur.nom}}</td>
+            <td>{{formateur.prenom}}</td>
+            <td>{{formateur.email}}</td>
+            <td>{{formateur.telephone}}</td>
+            <td>
+              <span class="role-badge" [attr.data-type]="formateur.type">
+                {{formateur.type}}
+              </span>
+            </td>
+            <td>
+              <div class="employeur-cell">
+                <ng-container *ngIf="formateur.employeur; else noEmployeur">
+                  <span class="employeur-badge">
+                    <i class="material-icons employeur-icon">business</i>
+                    {{formateur.employeur.nomEmployeur}}
+                  </span>
+                </ng-container>
+                <ng-template #noEmployeur>
+                  <span class="employeur-null">N/A</span>
+                </ng-template>
+              </div>
+            </td>
+            <td class="actions-cell">
+              <button (click)="openAddEditformateurModal(formateur.id, formateur)" 
+                      class="action-btn edit-btn"
+                      title="Modifier">
+                <i class="material-icons">edit</i>
+              </button>
+              <button (click)="selectformateur(formateur); deleteformateur()" 
+                      class="action-btn delete-btn"
+                      title="Supprimer">
+                <i class="material-icons">delete</i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="table-footer">
+      <div class="entries-count">
+        <i class="material-icons">info</i>
+        Affichage de <b>{{ (currentPage - 1) * itemsPerPage + 1 }}-{{ currentPage * itemsPerPage > filteredformateurList.length ? filteredformateurList.length : currentPage * itemsPerPage }}</b> sur <b>{{filteredformateurList.length}}</b> entrées
+      </div>
+      <div class="pagination-controls">
+        <button (click)="previousPage()" [disabled]="currentPage === 1" class="pagination-btn">
+          <i class="material-icons">chevron_left</i>
+        </button>
+        <span class="page-info">Page {{currentPage}} sur {{totalPages}}</span>
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="pagination-btn">
+          <i class="material-icons">chevron_right</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

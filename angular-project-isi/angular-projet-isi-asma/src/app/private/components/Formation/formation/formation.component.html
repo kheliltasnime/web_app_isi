@@ -1,0 +1,95 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<div class="container">
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <h2><i class="material-icons">school</i> Liste des Formations</h2>
+      </div>
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="material-icons">search</i>
+          <input #searchInput type="text" [(ngModel)]="searchText" (input)="search()" class="form-control" placeholder="Rechercher...">
+        </div>
+        <button (click)="openAddformationModal()" class="btn btn-primary btn-add">
+          <i class="material-icons">add</i> Ajouter Formation
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-head">
+          <tr>
+            <th>#</th>
+            <th (click)="sortTable(1)" class="sortable-header">
+              Titre <i class="material-icons sort-icon" [class.active]="sortDirection[1]" [class.asc]="sortDirection[1] === 'asc'" [class.desc]="sortDirection[1] === 'desc'">{{getSortIcon(1)}}</i>
+            </th>
+            <th (click)="sortTable(2)" class="sortable-header">
+              Domaine <i class="material-icons sort-icon" [class.active]="sortDirection[2]" [class.asc]="sortDirection[2] === 'asc'" [class.desc]="sortDirection[2] === 'desc'">{{getSortIcon(2)}}</i>
+            </th>
+            <th (click)="sortTable(3)" class="sortable-header">
+              Année <i class="material-icons sort-icon" [class.active]="sortDirection[3]" [class.asc]="sortDirection[3] === 'asc'" [class.desc]="sortDirection[3] === 'desc'">{{getSortIcon(3)}}</i>
+            </th>
+            <th>Date Debut</th>
+            <th>Date Fin</th>
+            <th (click)="sortTable(4)" class="sortable-header">
+              Durée <i class="material-icons sort-icon" [class.active]="sortDirection[4]" [class.asc]="sortDirection[4] === 'asc'" [class.desc]="sortDirection[4] === 'desc'">{{getSortIcon(4)}}</i>
+            </th>
+            <th (click)="sortTable(5)" class="sortable-header">
+              Budget <i class="material-icons sort-icon" [class.active]="sortDirection[5]" [class.asc]="sortDirection[5] === 'asc'" [class.desc]="sortDirection[5] === 'desc'">{{getSortIcon(5)}}</i>
+            </th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let formation of paginatedItems; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{formation.titre || '-'}}</td>
+            <td>{{formation.domaine?.libelle || '-'}}</td>
+            <td>{{formation.annee || '-'}}</td>
+            <td>{{formation.datedebut}}</td>
+            <td>{{formation.datefin}}</td>
+            <td>{{formation.duree || '-'}}</td>
+            <td>{{formation.budget || '-'}}</td>
+            <td class="actions-cell">
+              <button (click)="openAddEditformationModal(formation.id, formation)" 
+                      class="action-btn edit-btn"
+                      title="Modifier">
+                <i class="material-icons">edit</i>
+              </button>
+              <button (click)="selectformation(formation); deleteformation()" 
+                      class="action-btn delete-btn"
+                      title="Supprimer">
+                <i class="material-icons">delete</i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredformationList.length === 0">
+            <td colspan="7" class="no-results">
+              <i class="material-icons">info</i>
+              Aucune formation trouvée
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="table-footer">
+      <div class="entries-count">
+        <i class="material-icons">info</i>
+        Affichage de <b>{{filteredformationList.length}}</b> sur <b>{{formationList.length}}</b> entrées
+      </div>
+      <div class="pagination-controls">
+        <button (click)="previousPage()" [disabled]="currentPage === 1" class="pagination-btn">
+          <i class="material-icons">chevron_left</i>
+        </button>
+        <span class="page-info">Page {{currentPage}} sur {{totalPages}}</span>
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="pagination-btn">
+          <i class="material-icons">chevron_right</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

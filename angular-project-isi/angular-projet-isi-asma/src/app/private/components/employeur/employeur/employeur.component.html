@@ -1,0 +1,72 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<div class="container">
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <h2><i class="material-icons">category</i> Gestion des Employeurs</h2>
+        <p class="table-subtitle">Gérez ici l'ensemble des Employeurs disponibles</p>
+      </div>
+      <div class="header-actions">
+        <div class="search-container with-icon">
+          <input type="text" [(ngModel)]="searchText" (input)="search()" class="form-control" placeholder="Rechercher un Employeur...">
+          <i class="material-icons search-icon">search</i>
+        </div>
+        <button (click)="openAddEmployeurModal()" class="btn btn-primary btn-add">
+          <i class="material-icons">add</i> <span class="btn-text">Nouveau Employeur</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead class="table-head">
+            <tr>
+              <th width="10%">#</th>
+              <th width="70%" 
+                  (click)="toggleSort('libelle')"
+                  [class.sort-asc]="sortField === 'libelle' && sortDirection === 'asc'"
+                  [class.sort-desc]="sortField === 'libelle' && sortDirection === 'desc'">
+                Nom du Employeur
+                <i class="material-icons sort-icon">
+                  {{sortField === 'libelle' ? (sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward') : 'unfold_more'}}
+                </i>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let Employeur of filteredEmployeurList; let i = index" class="table-row">
+              <td>{{i + 1}}</td>
+              <td>
+                <div class="Employeur-info">
+                  <span class="Employeur-libelle">{{Employeur.nomEmployeur}}</span>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="filteredEmployeurList.length === 0" class="no-results">
+              <td colspan="2">
+                <i class="material-icons">info</i>
+                Aucun Employeur trouvé
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+    <div class="table-footer">
+      <div class="entries-count">
+        <span class="showing-entries">
+          Affichage <b>{{filteredEmployeurList.length}}</b> sur <b>{{EmployeurList.length}}</b> Employeurs
+        </span>
+      </div>
+      <div class="table-actions">
+        <button class="btn-export" (click)="exportToCSV()">
+          <i class="material-icons">file_download</i> Exporter en CSV
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

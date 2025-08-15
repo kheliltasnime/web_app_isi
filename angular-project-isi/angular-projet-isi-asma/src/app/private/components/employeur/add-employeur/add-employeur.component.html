@@ -1,0 +1,30 @@
+<div class="modal-dialog compact-modal">
+    <div class="modal-content">
+      <form #employeurForm="ngForm" class="form-container">
+        <div class="modal-header">
+          <h4 class="modal-title">{{employeur.id ? "Modifier" : "Ajouter"}} employeur</h4>
+          <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+            &times;
+          </button>
+        </div>     
+        <div class="modal-body compact-body">
+          <!-- Section Informations de base -->
+          <div class="form-section" *ngIf="!employeur.id">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="required">Libelle</label>
+                <input type="text" [(ngModel)]="employeur.nomEmployeur" name="libelle" class="form-control" required />
+                <div *ngIf="employeurForm.controls['libelle']?.invalid && employeurForm.controls['libelle']?.touched" class="error-message">
+                  Champ requis
+                </div>
+              </div>
+            </div></div></div>
+        <div class="modal-footer compact-footer">
+          <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+          <button type="button" class="btn btn-save" (click)="saveemployeur()" [disabled]="employeurForm.invalid">
+            {{employeur.id ? "Modifier" : "Enregistrer"}}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

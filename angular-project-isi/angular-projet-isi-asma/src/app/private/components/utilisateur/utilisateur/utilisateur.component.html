@@ -1,0 +1,103 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+
+<div class="container">
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div class="table-title">
+        <h2><i class="material-icons">people</i> Liste des Utilisateurs</h2>
+      </div>
+      <div class="header-actions">
+        <div class="search-container">
+          <i class="material-icons">search</i>
+          <input #searchInput type="text" [(ngModel)]="searchText" (input)="search()" class="form-control" placeholder="Rechercher...">
+        </div>
+        
+        <div class="filter-container">
+          <select [(ngModel)]="selectedRole" (change)="filterByRole()" class="form-control role-filter">
+            <option *ngFor="let role of availableRoles" [value]="role">
+              {{ role === 'all' ? 'Tous les rôles' : role }}
+            </option>
+          </select>
+        </div>
+        
+        <button (click)="openAddutilisateurModal()" class="btn btn-primary btn-add">
+          <i class="material-icons">person_add</i> Ajouter
+        </button>
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-head">
+          <tr>
+            <th>#</th>
+            <th (click)="sortTable(1)" class="sortable-header">
+              Login <i class="material-icons sort-icon">{{getSortIcon(1)}}</i>
+            </th>
+            <th (click)="sortTable(2)" class="sortable-header">
+              Nom <i class="material-icons sort-icon">{{getSortIcon(2)}}</i>
+            </th>
+            <th (click)="sortTable(3)" class="sortable-header">
+              Prénom <i class="material-icons sort-icon">{{getSortIcon(3)}}</i>
+            </th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Rôle</th>
+            <th>Statut</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let Utilisateur of paginatedItems; let i = index">
+            <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+            <td>{{Utilisateur.login}}</td>
+            <td>{{Utilisateur.nom}}</td>
+            <td>{{Utilisateur.prenom}}</td>
+            <td>{{Utilisateur.telephone}}</td>
+            <td>{{Utilisateur.email}}</td>
+            <td>
+              <span class="role-badge" [attr.data-role]="Utilisateur.role">
+                {{Utilisateur.role}}
+              </span>
+            </td>
+            <td>
+              <span class="status-badge" [class.active]="Utilisateur.statut === 'Active'" 
+                    [class.inactive]="Utilisateur.statut !== 'Active'">
+                {{Utilisateur.statut}}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <button (click)="openAddEditutilisateurModal(Utilisateur.id, Utilisateur)" 
+                      class="action-btn edit-btn"
+                      title="Modifier">
+                <i class="material-icons">edit</i>
+              </button>
+              <button (click)="selectutilisateur(Utilisateur); deleteutilisateur()" 
+                      class="action-btn delete-btn"
+                      title="Supprimer">
+                <i class="material-icons">delete</i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="table-footer">
+      <div class="entries-count">
+        <i class="material-icons">info</i>
+        Affichage de <b>{{filteredutilisateurList.length}}</b> sur <b>{{utilisateurList.length}}</b> entrées
+      </div>
+      <div class="pagination-controls">
+        <button (click)="previousPage()" [disabled]="currentPage === 1" class="pagination-btn">
+          <i class="material-icons">chevron_left</i>
+        </button>
+        <span class="page-info">Page {{currentPage}} sur {{totalPages}}</span>
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="pagination-btn">
+          <i class="material-icons">chevron_right</i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

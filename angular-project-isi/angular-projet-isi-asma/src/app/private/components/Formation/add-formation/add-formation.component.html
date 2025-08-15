@@ -1,0 +1,115 @@
+<div class="modal-dialog formation-modal">
+  <div class="modal-content">
+    <form #formationForm="ngForm" class="form-container">
+      <div class="modal-header">
+        <h4 class="modal-title">{{formation.id ? "Modifier" : "Ajouter"}} Formation</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <!-- Section Informations de base -->
+        <div class="form-section">
+          <h5 class="section-title">Informations principales</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Titre</label>
+              <input type="text" [(ngModel)]="formation.titre" name="titre" class="form-control" required 
+                     placeholder="Entrez le titre de la formation"/>
+              <div *ngIf="formationForm.controls['titre']?.invalid && formationForm.controls['titre']?.touched" class="error-message">
+                Champ requis
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Domaine</label>
+              <select [(ngModel)]="formation.domaine" name="domaine" class="form-control" required
+                      [compareWith]="compareDomaines">
+                <option [ngValue]="null" disabled>Sélectionnez un domaine</option>
+                <option *ngFor="let domaine of domaines" [ngValue]="domaine">
+                  {{ domaine.libelle }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Détails -->
+        <div class="form-section">
+          <h5 class="section-title">Détails de la formation</h5>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Année</label>
+              <input type="number" [(ngModel)]="formation.annee" name="annee" class="form-control" required 
+                     placeholder="Année de formation" min="2000" max="2099"/>
+              <div *ngIf="formationForm.controls['annee']?.invalid && formationForm.controls['annee']?.touched" class="error-message">
+                Veuillez entrer une année valide (2000-2099)
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="required">Date Début</label>
+              <input type="date" 
+                     [(ngModel)]="formation.datedebut" 
+                     name="datedebut" 
+                     class="form-control" 
+                     required
+                     [min]="today"
+                     [max]="maxDate" />
+              <div *ngIf="formationForm.controls['datedebut']?.invalid && formationForm.controls['datedebut']?.touched" class="error-message">
+                Veuillez sélectionner une date valide
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Date Fin</label>
+              <input type="date" 
+                     [(ngModel)]="formation.datefin" 
+                     name="datefin" 
+                     class="form-control" 
+                     required
+                     [min]="formation.datedebut || today"
+                     [max]="maxDate" />
+              <div *ngIf="formationForm.controls['datefin']?.invalid && formationForm.controls['datefin']?.touched" class="error-message">
+                La date de fin doit être après la date de début
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="required">Durée (jours)</label>
+              <input type="number" [(ngModel)]="formation.duree" name="duree" class="form-control" required 
+                     placeholder="Durée en jours" min="1" max="365"/>
+              <div *ngIf="formationForm.controls['duree']?.invalid && formationForm.controls['duree']?.touched" class="error-message">
+                Durée invalide (1-365 jours)
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Budget (DT)</label>
+              <div class="currency-input">
+                <input type="number" [(ngModel)]="formation.budget" name="budget" class="form-control" required 
+                       placeholder="Montant en dinars" min="0" step="0.01"/>
+                <span class="suffix">DT</span>
+              </div>
+              <div *ngIf="formationForm.controls['budget']?.invalid && formationForm.controls['budget']?.touched" class="error-message">
+                Veuillez entrer un montant valide
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="modal-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+        <button type="button" class="btn btn-save" (click)="saveformation()" [disabled]="formationForm.invalid || !validateDates()">
+          {{formation.id ? "Modifier" : "Enregistrer"}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

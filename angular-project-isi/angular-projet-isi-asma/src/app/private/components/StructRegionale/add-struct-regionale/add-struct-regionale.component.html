@@ -1,0 +1,35 @@
+<div class="modal-dialog compact-modal">
+  <div class="modal-content">
+    <form #StructRegionaleForm="ngForm" class="form-container" (ngSubmit)="saveStructRegionale()">
+      <div class="modal-header">
+        <h4 class="modal-title">{{StructRegionale.id ? "Modifier" : "Ajouter"}} Structure Régionale</h4>
+        <button type="button" class="close-btn" aria-label="Close" (click)="closeDialog()">
+          &times;
+        </button>
+      </div>     
+      <div class="modal-body compact-body">
+        <!-- Section Informations de base -->
+        <div class="form-section">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="required">Région</label>
+              <select [(ngModel)]="StructRegionale.region" name="region" class="form-control" required>
+                <option value="" disabled selected>Sélectionnez une région</option>
+                <option *ngFor="let region of validRegions" [value]="region">{{region}}</option>
+              </select>
+              <div *ngIf="StructRegionaleForm.controls['region']?.invalid && StructRegionaleForm.controls['region']?.touched" class="error-message">
+                Veuillez sélectionner une région valide
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer compact-footer">
+        <button type="button" class="btn btn-cancel" (click)="closeDialog()">Annuler</button>
+        <button type="submit" class="btn btn-save" [disabled]="StructRegionaleForm.invalid">
+          {{StructRegionale.id ? "Modifier" : "Enregistrer"}}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
